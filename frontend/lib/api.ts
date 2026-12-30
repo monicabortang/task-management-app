@@ -25,6 +25,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 
   if (response.status === 401 && path !== "/auth/login") {
     clearToken();
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- muat ulang penuh agar state sesi lama terhapus
     window.location.href = "/login";
     throw new Error("Sesi berakhir, silakan login lagi");
   }
@@ -54,6 +55,11 @@ export const api = {
     request<Task>(`/tasks/${id}/status`, {
       method: "PATCH",
       body: JSON.stringify({ status }),
+    }),
+  askChat: (message: string) =>
+    request<{ answer: string }>("/chat", {
+      method: "POST",
+      body: JSON.stringify({ message }),
     }),
   deleteTask: (id: number) =>
     request<void>(`/tasks/${id}`, { method: "DELETE" }),

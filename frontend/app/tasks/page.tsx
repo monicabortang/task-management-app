@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import ChatBox from "@/components/ChatBox";
 import TaskForm from "@/components/TaskForm";
 import TaskTable from "@/components/TaskTable";
 import { api, clearToken } from "@/lib/api";
@@ -60,6 +61,7 @@ export default function TasksPage() {
 
   function handleLogout() {
     clearToken();
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- muat ulang penuh agar state sesi lama terhapus
     window.location.assign("/login");
   }
 
@@ -104,6 +106,8 @@ export default function TasksPage() {
             onDelete={handleDelete}
           />
         )}
+
+        <ChatBox />
       </div>
 
       {formOpen && (

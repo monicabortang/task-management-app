@@ -4,3 +4,5 @@ psycopg[binary]
 pydantic-settings
 pyjwt
 bcrypt
+google-genai
+tzdata

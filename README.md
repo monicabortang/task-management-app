@@ -1,12 +1,13 @@
 # Task Management App
 
-Aplikasi sederhana untuk mengelola task: login, melihat, menambah, mengedit, menghapus, mengubah status, dan memilih assignee.
+Aplikasi sederhana untuk mengelola task: login, melihat, menambah, mengedit, menghapus, mengubah status, memilih assignee, dan bertanya soal data task lewat chatbot AI.
 
 ## Teknologi
 
 - **Frontend:** Next.js (React), TypeScript, Tailwind CSS
 - **Backend:** FastAPI (Python), SQLAlchemy, JWT
 - **Database:** PostgreSQL 17 melalui Docker Compose
+- **Chatbot:** Google Gemini melalui library `google-genai`
 
 ## Prasyarat
 
@@ -76,6 +77,8 @@ Buka http://localhost:3000. Jika port 3000 terpakai, Next.js memakai port 3001, 
 | `backend/.env` | `DATABASE_URL` | Alamat koneksi PostgreSQL |
 | `backend/.env` | `JWT_SECRET` | Kunci rahasia untuk menandatangani token |
 | `backend/.env` | `JWT_EXPIRE_MINUTES` | Opsional, masa berlaku token (bawaan 480 menit) |
+| `backend/.env` | `GEMINI_API_KEY` | Opsional, API key untuk chatbot |
+| `backend/.env` | `GEMINI_MODEL` | Opsional, nama model (bawaan `gemini-helium`) |
 | `frontend/.env.local` | `NEXT_PUBLIC_API_URL` | Alamat backend |
 
 ## Endpoint API
@@ -92,6 +95,38 @@ Semua endpoint selain login memerlukan header `Authorization: Bearer <token>`.
 | PUT | `/tasks/{id}` | Edit task |
 | PATCH | `/tasks/{id}/status` | Ubah status |
 | DELETE | `/tasks/{id}` | Hapus task |
+| POST | `/chat` | Bertanya ke chatbot |
+
+## Chatbot AI
+
+### Cara menjalankan
+
+1. Buat API key di https://aistudio.google.com/apikey.
+2. Isi `GEMINI_API_KEY` di `backend/.env`, lalu jalankan ulang backend.
+3. Login ke aplikasi dan pakai kotak **Tanya soal task** di bawah daftar task.
+
+Tanpa API key, `/chat` membalas 503 dan fitur lain tetap berjalan.
+
+### Cara kerja
+
+Chatbot memakai *function calling*, sehingga LLM tidak menulis SQL dan tidak terhubung langsung ke database.
+
+1. Frontend mengirim pertanyaan ke `POST /chat`.
+2. Backend mengirim pertanyaan, tanggal hari ini (WIB), dan deskripsi fungsi `find_tasks` ke Gemini.
+3. Gemini memilih filter, misalnya `find_tasks(status="done")`.
+4. Backend memvalidasi filter dan menjalankan query ke PostgreSQL.
+5. Gemini menyusun jawaban dari hasil query.
+
+Library `google-genai` menangani langkah 3 sampai 5 secara otomatis. Kodenya ada di `backend/app/services/chat.py`.
+
+| Contoh pertanyaan | Filter |
+| --- | --- |
+| Tampilkan semua task yang statusnya belum selesai | `unfinished_only=true` |
+| Berapa jumlah task yang sudah selesai? | `status="done"` |
+| Tugas apa saja yang deadlinenya hari ini? | `deadline=<tanggal hari ini>` |
+| Siapa assignee dari task Siapkan database? | `title="Siapkan database"` |
+
+Batasan: setiap pertanyaan berdiri sendiri (riwayat chat tidak dikirim), detail yang dikirim ke Gemini maksimal 50 task, dan isi task yang cocok diproses oleh layanan Google.
 
 ## Dokumentasi
 

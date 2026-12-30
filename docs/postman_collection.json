@@ -1145,6 +1145,181 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Chat",
+      "item": [
+        {
+          "name": "Tanya chatbot",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200, atau 503 jika API key belum diisi\", () => pm.expect(pm.response.code).to.be.oneOf([200, 503]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/chat",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "chat"
+              ]
+            },
+            "description": "Bertanya soal data task. Memerlukan GEMINI_API_KEY di backend; tanpa key, balasannya 503.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Berapa jumlah task yang sudah selesai?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sukses",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/chat",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "chat"
+                  ]
+                },
+                "description": "Bertanya soal data task. Memerlukan GEMINI_API_KEY di backend; tanpa key, balasannya 503.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"message\": \"Berapa jumlah task yang sudah selesai?\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"answer\": \"Ada 1 task yang sudah selesai: Siapkan database.\"\n}"
+            },
+            {
+              "name": "Gagal: tanpa token",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/chat",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "chat"
+                  ]
+                },
+                "description": "Bertanya soal data task. Memerlukan GEMINI_API_KEY di backend; tanpa key, balasannya 503.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"message\": \"Berapa jumlah task yang sudah selesai?\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"detail\": \"Token tidak valid atau sudah kedaluwarsa\"\n}"
+            },
+            {
+              "name": "Gagal: API key belum diisi",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/chat",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "chat"
+                  ]
+                },
+                "description": "Bertanya soal data task. Memerlukan GEMINI_API_KEY di backend; tanpa key, balasannya 503.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"message\": \"Berapa jumlah task yang sudah selesai?\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Service Unavailable",
+              "code": 503,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"detail\": \"Chatbot belum aktif: GEMINI_API_KEY belum diisi\"\n}"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

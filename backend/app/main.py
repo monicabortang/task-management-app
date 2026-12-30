@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routers import auth, tasks, users
+from app.routers import auth, chat, tasks, users
 
 app = FastAPI(title="Task Management API")
 
@@ -15,3 +15,4 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(tasks.router)
 app.include_router(users.router)
+app.include_router(chat.router)
