@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import TaskForm from "@/components/TaskForm";
@@ -9,7 +8,6 @@ import { api, clearToken } from "@/lib/api";
 import type { Task, TaskInput, TaskStatus, User } from "@/lib/types";
 
 export default function TasksPage() {
-  const router = useRouter();
   const [tasks, setTasks] = useState<Task[] | null>(null);
   const [users, setUsers] = useState<User[]>([]);
   const [error, setError] = useState("");
@@ -62,7 +60,7 @@ export default function TasksPage() {
 
   function handleLogout() {
     clearToken();
-    router.push("/login");
+    window.location.assign("/login");
   }
 
   return (

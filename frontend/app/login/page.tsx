@@ -19,9 +19,11 @@ export default function LoginPage() {
     try {
       const result = await api.login(username, password);
       saveToken(result.access_token);
+      setPassword("");
       router.push("/tasks");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login gagal");
+    } finally {
       setLoading(false);
     }
   }
