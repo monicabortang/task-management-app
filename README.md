@@ -157,3 +157,4 @@ docs/            ERD dan Postman collection
 - Token disimpan di `localStorage` agar sederhana. Untuk produksi, cookie `httpOnly` lebih aman terhadap XSS.
 - Semua user yang login bisa melihat dan mengubah semua task.
 - Belum ada pagination dan automated test.
+- Tidak ada fitur register, karena soal memperbolehkan user yang disiapkan dari awal. User dibuat oleh `seed.py`.
